@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-// import netlify from '@astrojs/netlify';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
@@ -22,6 +21,5 @@ export default defineConfig({
             filter: (page) => !page.includes('/api/'),
         }),
         mdx(),
-    ],
-    // adapter: netlify() // Temporarily disabled
+    ]
 });

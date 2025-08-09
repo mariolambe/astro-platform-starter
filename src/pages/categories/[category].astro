@@ -74,8 +74,13 @@ if (!category) {
                             href={`/categories/${category.slug}/${subcategory.slug}`}
                             class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                         >
-                            <div class="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
-                                <span class="text-4xl opacity-75">🎨</span>
+                            <div class="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center overflow-hidden">
+                                <img
+                                    src={subcategory.imageUrl}
+                                    alt={subcategory.name}
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    loading="lazy"
+                                />
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">{subcategory.name}</h3>
@@ -95,8 +100,13 @@ if (!category) {
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {coloringPages.slice(0, 6).map((page) => (
                             <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                                <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <span class="text-6xl opacity-50">🎨</span>
+                                <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                                    <img
+                                        src={page.imageUrl}
+                                        alt={page.title}
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                        loading="lazy"
+                                    />
                                 </div>
                                 <div class="p-6">
                                     <h3 class="text-lg font-bold text-gray-900 mb-2">{page.title}</h3>

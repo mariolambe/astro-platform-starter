@@ -92,7 +92,12 @@ if (!category || !subcategory) {
                     {coloringPages.map(page => (
                         <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
                             <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative">
-                                <span class="text-6xl opacity-50">🎨</span>
+                                <img 
+                                    src={page.imageUrl} 
+                                    alt={page.title}
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                />
                                 {page.featured && (
                                     <div class="absolute top-2 right-2 bg-yellow-400 text-yellow-900 px-2 py-1 rounded-full text-xs font-bold">
                                         Featured

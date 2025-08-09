@@ -59,7 +59,7 @@ const relatedPages = coloringPages
             <!-- Coloring Page Preview -->
             <div class="space-y-6">
                 <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center relative overflow-hidden">
-                    <span class="text-9xl opacity-30">🎨</span>
+                    <img src={coloringPage.imageUrl} alt={coloringPage.title} class="w-full h-full object-cover rounded-2xl" loading="eager" />
                     {
                         coloringPage.featured && (
                             <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 px-3 py-2 rounded-full text-sm font-bold">⭐ Featured</div>
@@ -185,7 +185,7 @@ const relatedPages = coloringPages
                             <a href={`/pages/${page.slug}`} class="group">
                                 <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
                                     <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                        <span class="text-4xl opacity-50">🎨</span>
+                                        <img src={page.imageUrl} alt={page.title} class="w-full h-full object-cover" loading="lazy" />
                                     </div>
                                     <div class="p-4">
                                         <h3 class="font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors line-clamp-2">{page.title}</h3>

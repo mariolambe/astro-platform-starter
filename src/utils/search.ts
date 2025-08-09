@@ -82,7 +82,7 @@ export function highlightSearchTerms(text: string, query: string): string {
 
     words.forEach(word => {
         const regex = new RegExp(`(${word})`, 'gi');
-        highlightedText = highlightedText.replace(regex, '<mark class="bg-primary/30 text-primary">$1</mark>');
+        highlightedText = highlightedText.replace(regex, '<mark class="bg-warning/60 text-accent rounded-md px-1 font-semibold">$1</mark>');
     });
 
     return highlightedText;
