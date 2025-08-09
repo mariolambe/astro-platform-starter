@@ -2,36 +2,56 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    --color-primary: #ff6b35;
+    --color-primary-content: #ffffff;
+    --color-secondary: #f7931e;
+    --color-accent: #6a4c93;
+    --color-success: #06d6a0;
+    --color-warning: #ffd23f;
+    --color-error: #f72585;
+    --color-complementary: #4cc9f0;
+    --color-background: #fff8f0;
+    --color-surface: #ffffff;
+    --color-text: #2d3748;
+    --color-text-light: #4a5568;
+    
+    /* Tailwind color mappings */
+    --color-orange-500: var(--color-primary);
+    --color-amber-500: var(--color-secondary);
+    --color-purple-600: var(--color-accent);
+    --color-cyan-400: var(--color-complementary);
+    --color-yellow-400: var(--color-warning);
+    --color-pink-600: var(--color-error);
+    --color-emerald-500: var(--color-success);
+    
     --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
+            135deg,
+            color-mix(in oklab, var(--color-primary) 10%, transparent) 0%,
+            color-mix(in oklab, var(--color-complementary) 8%, transparent) 50%,
+            color-mix(in oklab, var(--color-secondary) 5%, transparent) 100%
         ),
         url('/images/noise.png');
 }
 
 @layer base {
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-4xl font-bold tracking-tight sm:text-5xl text-accent;
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-2xl font-bold sm:text-3xl text-accent;
     }
 
     a:not(.btn) {
-        @apply underline transition hover:opacity-80;
+        @apply underline decoration-2 decoration-primary/60 underline-offset-4 transition-all duration-200 hover:decoration-secondary hover:text-secondary;
     }
 
     pre {
-        @apply p-6 overflow-x-auto rounded-lg;
+        @apply p-6 overflow-x-auto rounded-xl bg-surface border-2 border-complementary/20 shadow-lg;
     }
 
     :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
+        @apply px-2 py-1 font-mono rounded-lg bg-complementary/20 text-accent border border-complementary/30;
         font-size: 0.9em;
     }
 }
@@ -44,6 +64,11 @@
 
         :where(h1, h2) {
             @apply mt-12 mb-6;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
         }
 
         > :first-child {
@@ -53,20 +78,37 @@
         > :last-child {
             @apply mb-0;
         }
+
+        p {
+            @apply text-text leading-relaxed;
+        }
+
+        strong {
+            @apply text-accent font-bold;
+        }
+
+        em {
+            @apply text-primary font-medium;
+        }
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-bold no-underline transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1;
         padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
         font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
+        border-radius: var(--btn-border-radius, 0.75rem);
+        border: 2px solid transparent;
 
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-secondary border-primary/30;
+        }
+
+        &:active {
+            @apply transform translate-y-0 shadow-md;
         }
 
         &:disabled {
-            @apply text-gray-400 bg-gray-700;
+            @apply text-text-light bg-complementary/30 shadow-none transform-none border-complementary/20;
         }
     }
 
@@ -74,5 +116,32 @@
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+        --btn-border-radius: 1rem;
+    }
+
+    /* Fun Kids Theme Utilities */
+    .btn-fun {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        @apply transform hover:scale-105 transition-all duration-300 shadow-xl;
+    }
+
+    .btn-fun:hover {
+        background: linear-gradient(135deg, var(--color-secondary), var(--color-warning));
+    }
+
+    .card-playful {
+        @apply bg-surface border-2 border-complementary/30 rounded-2xl p-6 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% 200%;
+    }
+
+    .bounce-on-hover {
+        @apply transition-transform duration-200 hover:scale-110 hover:-rotate-3;
     }
 }
