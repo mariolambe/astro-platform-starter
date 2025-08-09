@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { coloringPages } from '../data/coloringPages';
+
+// Sort by most recent (assuming later in array = more recent)
+const latestPages = [...coloringPages].reverse().slice(0, 12);
+---
+
+<Layout 
+    title="Latest Coloring Pages - Newest Free Printables"
+    description="Check out our newest coloring pages! Fresh designs added regularly including unicorns, animals, dinosaurs and more."
+    keywords="latest coloring pages, new coloring pages, newest printables, fresh coloring designs"
+>
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Latest Coloring Pages
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Fresh coloring pages added to our collection. Be the first to download and print these new designs!
+            </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="px-4 py-2 bg-purple-600 text-white rounded-full font-medium">All</button>
+            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Unicorns</button>
+            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Animals</button>
+            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Dinosaurs</button>
+            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Flowers</button>
+        </div>
+
+        <!-- Latest Pages Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+            {latestPages.map((page, index) => (
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow relative">
+                    {index < 3 && (
+                        <div class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold z-10">
+                            New!
+                        </div>
+                    )}
+                    <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        <span class="text-6xl opacity-50">🎨</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 mb-2 line-clamp-2">{page.title}</h3>
+                        <p class="text-gray-600 text-sm mb-3 line-clamp-2">{page.description}</p>
+                        
+                        <!-- Category and Difficulty -->
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">
+                                {page.category}
+                            </span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">
+                                {page.difficulty}
+                            </span>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="space-y-2">
+                            <a 
+                                href={`/pages/${page.slug}`}
+                                class="w-full bg-purple-600 text-white py-2 px-3 rounded-lg font-medium hover:bg-purple-700 transition-colors text-center block text-sm"
+                            >
+                                View Details
+                            </a>
+                            <a 
+                                href={page.downloadUrl}
+                                class="w-full bg-gray-100 text-gray-700 py-2 px-3 rounded-lg font-medium hover:bg-gray-200 transition-colors text-center block text-sm"
+                                download
+                            >
+                                Quick Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 text-center">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Never Miss New Coloring Pages!</h2>
+            <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+                Subscribe to our newsletter and be the first to know when we add new coloring pages to our collection.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input 
+                    type="email" 
+                    placeholder="Enter your email address"
+                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                >
+                <button class="bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </div>
+            <p class="text-gray-500 text-sm mt-3">
+                We respect your privacy. Unsubscribe at any time.
+            </p>
+        </div>
+    </div>
+</Layout>

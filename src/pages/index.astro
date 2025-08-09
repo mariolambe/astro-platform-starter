@@ -1,26 +1,119 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContextAlert from '../components/ContextAlert.astro';
-import Search from '../components/Search.astro';
-import Markdown from '../components/Markdown.astro';
+import { getFeaturedCategories, getFeaturedColoringPages } from '../data/coloringPages';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const featuredCategories = getFeaturedCategories();
+const featuredPages = getFeaturedColoringPages();
 ---
 
-<Layout title="Welcome to Astro.">
-    <ContextAlert class="mb-8" />
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
+<Layout
+    title="Free Coloring Pages - Download & Print for Kids & Adults"
+    description="Download free printable coloring pages! Unicorns, animals, dinosaurs, flowers and more. Perfect for kids and adults who love to color."
+    keywords="free coloring pages, printable coloring pages, kids coloring, adult coloring, unicorn coloring pages, animal coloring pages"
+>
+    <!-- Hero Section -->
+    <section class="text-center py-12 bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            Free <span class="text-purple-600">Coloring Pages</span> for Everyone!
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            Discover thousands of beautiful, free printable coloring pages. Perfect for kids, adults, teachers, and anyone who loves to color!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="/categories" class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-700 transition-colors">
+                Browse All Categories
+            </a>
+            <a
+                href="#featured"
+                class="bg-white text-purple-600 border-2 border-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors"
+            >
+                See Featured Pages
+            </a>
+        </div>
+    </section>
 
-    <!-- Search Field -->
-    <Search />
+    <!-- Featured Categories -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Popular Categories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {
+                featuredCategories.map((category) => (
+                    <a href={`/categories/${category.slug}`} class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="aspect-video bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+                            <span class="text-6xl">
+                                {category.name === 'Unicorns' ? '🦄' : category.name === 'Animals' ? '🐾' : category.name === 'Dinosaurs' ? '🦕' : '🌸'}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">{category.name}</h3>
+                            <p class="text-gray-600 mb-4">{category.description}</p>
+                            <div class="flex flex-wrap gap-2">
+                                {category.subcategories.slice(0, 3).map((sub) => (
+                                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">{sub.name}</span>
+                                ))}
+                            </div>
+                        </div>
+                    </a>
+                ))
+            }
+        </div>
+    </section>
 
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+    <!-- Featured Coloring Pages -->
+    <section id="featured" class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Featured Coloring Pages</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {
+                featuredPages.map((page) => (
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                            <span class="text-8xl opacity-50">🎨</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">{page.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4">{page.description}</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">{page.difficulty}</span>
+                                <span class="text-gray-500 text-xs">{page.ageGroup}</span>
+                            </div>
+                            <a
+                                href={`/pages/${page.slug}`}
+                                class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-purple-700 transition-colors text-center block"
+                            >
+                                View & Download
+                            </a>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-8 mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Why Choose Our Coloring Pages?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">✅</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">100% Free</h3>
+                <p class="text-gray-600">All our coloring pages are completely free to download and print. No hidden costs!</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🖨️</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">High Quality</h3>
+                <p class="text-gray-600">Print-ready PDF files with crisp, clear lines perfect for coloring.</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">All Ages</h3>
+                <p class="text-gray-600">From simple designs for toddlers to complex patterns for adults.</p>
+            </div>
+        </div>
+    </section>
 </Layout>

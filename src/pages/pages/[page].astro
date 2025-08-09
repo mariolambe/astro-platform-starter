@@ -1,0 +1,222 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { coloringPages, getCategoryBySlug, getSubcategoryBySlug } from '../../data/coloringPages';
+
+export async function getStaticPaths() {
+    return coloringPages.map((page) => ({
+        params: { page: page.slug }
+    }));
+}
+
+const { page: pageSlug } = Astro.params;
+const coloringPage = coloringPages.find((p) => p.slug === pageSlug);
+
+if (!coloringPage) {
+    return Astro.redirect('/404');
+}
+
+const category = getCategoryBySlug(coloringPage.category);
+const subcategory = coloringPage.subcategory ? getSubcategoryBySlug(coloringPage.category, coloringPage.subcategory) : null;
+
+// Related pages from the same category/subcategory
+const relatedPages = coloringPages
+    .filter((p) => p.id !== coloringPage.id && (p.subcategory === coloringPage.subcategory || p.category === coloringPage.category))
+    .slice(0, 4);
+---
+
+<Layout
+    title={`${coloringPage.title} - Free Printable Coloring Page`}
+    description={`Download and print this free ${coloringPage.title} coloring page. ${coloringPage.description} Perfect for ${coloringPage.ageGroup}.`}
+    keywords={`${coloringPage.title.toLowerCase()}, ${coloringPage.tags.join(', ')}, free coloring page, printable`}
+>
+    <div class="max-w-6xl mx-auto">
+        <!-- Breadcrumbs -->
+        <nav class="mb-6">
+            <ol class="flex items-center space-x-2 text-sm">
+                <li><a href="/" class="text-purple-600 hover:text-purple-800">Home</a></li>
+                <li class="text-gray-400">/</li>
+                <li><a href="/categories" class="text-purple-600 hover:text-purple-800">Categories</a></li>
+                <li class="text-gray-400">/</li>
+                <li><a href={`/categories/${category?.slug}`} class="text-purple-600 hover:text-purple-800">{category?.name}</a></li>
+                {
+                    subcategory && (
+                        <>
+                            <li class="text-gray-400">/</li>
+                            <li>
+                                <a href={`/categories/${category?.slug}/${subcategory.slug}`} class="text-purple-600 hover:text-purple-800">
+                                    {subcategory.name}
+                                </a>
+                            </li>
+                        </>
+                    )
+                }
+                <li class="text-gray-400">/</li>
+                <li class="text-gray-600">{coloringPage.title}</li>
+            </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+            <!-- Coloring Page Preview -->
+            <div class="space-y-6">
+                <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                    <span class="text-9xl opacity-30">🎨</span>
+                    {
+                        coloringPage.featured && (
+                            <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 px-3 py-2 rounded-full text-sm font-bold">⭐ Featured</div>
+                        )
+                    }
+                </div>
+
+                <!-- Download Actions -->
+                <div class="space-y-3">
+                    <a
+                        href={coloringPage.downloadUrl}
+                        class="w-full bg-purple-600 text-white py-4 px-6 rounded-xl font-bold text-lg hover:bg-purple-700 transition-colors text-center block"
+                        download
+                    >
+                        📥 Download Free PDF
+                    </a>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="bg-gray-100 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                            🖨️ Print Preview
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                            ❤️ Save Favorite
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coloring Page Details -->
+            <div class="space-y-8">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">{coloringPage.title}</h1>
+                    <p class="text-xl text-gray-600 mb-6">{coloringPage.description}</p>
+
+                    <!-- Tags and Categories -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+                            {category?.name}
+                        </span>
+                        {subcategory && <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">{subcategory.name}</span>}
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                            {coloringPage.difficulty}
+                        </span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">
+                            {coloringPage.ageGroup}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Difficulty</h3>
+                        <p class="text-gray-600 capitalize">{coloringPage.difficulty}</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Age Group</h3>
+                        <p class="text-gray-600">{coloringPage.ageGroup}</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Category</h3>
+                        <p class="text-gray-600">{category?.name}</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">File Format</h3>
+                        <p class="text-gray-600">PDF (Printable)</p>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-3">Tags</h3>
+                    <div class="flex flex-wrap gap-2">
+                        {
+                            coloringPage.tags.map((tag) => (
+                                <span class="px-3 py-1 bg-white border border-gray-300 text-gray-700 rounded-full text-sm hover:bg-gray-50 transition-colors">
+                                    #{tag}
+                                </span>
+                            ))
+                        }
+                    </div>
+                </div>
+
+                <!-- Printing Instructions -->
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h3 class="font-semibold text-gray-900 mb-3">📝 Printing Instructions</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li>• Download the PDF file by clicking the button above</li>
+                        <li>• Use standard 8.5" x 11" (A4) paper for best results</li>
+                        <li>• Set your printer to "Actual Size" or "100%" scaling</li>
+                        <li>• For best quality, use thicker paper (cardstock)</li>
+                        <li>• Black ink only is required for printing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coloring Tips -->
+        <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">🎨 Coloring Tips & Ideas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Color Selection</h3>
+                    <p class="text-gray-700 text-sm">Choose colors that make you happy! Try realistic colors or go wild with rainbow combinations.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Techniques</h3>
+                    <p class="text-gray-700 text-sm">Try different coloring techniques like shading, blending, or creating patterns within sections.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Materials</h3>
+                    <p class="text-gray-700 text-sm">Crayons, colored pencils, markers, or watercolors all work great with our coloring pages.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Coloring Pages -->
+        {
+            relatedPages.length > 0 && (
+                <div class="mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">You Might Also Like</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {relatedPages.map((page) => (
+                            <a href={`/pages/${page.slug}`} class="group">
+                                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                                    <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                                        <span class="text-4xl opacity-50">🎨</span>
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors line-clamp-2">{page.title}</h3>
+                                        <div class="flex items-center justify-between">
+                                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">{page.difficulty}</span>
+                                            <span class="text-gray-500 text-xs">{page.ageGroup}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )
+        }
+
+        <!-- Share and Back Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-4 py-8 border-t border-gray-200">
+            <a
+                href={subcategory ? `/categories/${category?.slug}/${subcategory.slug}` : `/categories/${category?.slug}`}
+                class="flex items-center space-x-2 text-purple-600 hover:text-purple-800 font-medium"
+            >
+                <span>←</span>
+                <span>Back to {subcategory ? subcategory.name : category?.name}</span>
+            </a>
+
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-600 text-sm">Share this page:</span>
+                <button class="p-2 text-gray-500 hover:text-purple-600 transition-colors"> 📧 </button>
+                <button class="p-2 text-gray-500 hover:text-purple-600 transition-colors"> 📋 </button>
+            </div>
+        </div>
+    </div>
+</Layout>
